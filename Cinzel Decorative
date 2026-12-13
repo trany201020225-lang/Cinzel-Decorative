@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>NOCTURNE — Character Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Cinzel+Decorative:wght@400;700&family=UnifrakturMaguntia&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--panel:#111;--panel2:#171717;--ink:#e8e5df;--muted:#99938c;--line:#45413e;--red:#8d7777;--paper:#d7d1c8;--serif:'Cormorant Garamond',Georgia,serif;--goth:'UnifrakturMaguntia','Cinzel Decorative',serif;--display:'Cinzel Decorative',serif;--type:'Special Elite',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:17px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(1%,-1%)}50%{transform:translate(-1%,1%)}75%{transform:translate(1%,1%)}100%{transform:translate(-1%,-1%)}}
+#dust{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55}
+a{color:inherit}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
+.shell{width:min(1120px,calc(100% - 34px));margin:auto;position:relative;z-index:2}
+.topline{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font:10px var(--type);letter-spacing:2px;color:#aaa}
+.brandrow{display:flex;justify-content:space-between;align-items:center;padding:34px 0 24px;gap:18px}
+.brand{font:clamp(42px,8vw,82px)/.9 var(--goth);letter-spacing:1px;text-shadow:2px 0 #aaa,-2px 0 #333;position:relative}
+.brand:hover{animation:glitch .25s steps(2) 2}
+@keyframes glitch{0%{text-shadow:2px 0 #aaa,-2px 0 #333}50%{text-shadow:-3px 1px #aaa,3px -1px #555}100%{text-shadow:2px 0 #aaa,-2px 0 #333}}
+.brand small{display:block;font:10px var(--type);letter-spacing:4px;color:var(--muted);margin-top:14px}
+.stamp{border:1px solid #625c56;padding:10px 13px;text-align:center;transform:rotate(3deg);font:10px var(--type);letter-spacing:2px;color:#bdb7ae}
+nav{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.navbtn,.toolbtn,.btn{background:transparent;border:1px solid #494440;padding:9px 14px;font:10px var(--type);letter-spacing:1px;text-transform:uppercase;transition:.2s}
+.navbtn:hover,.navbtn.active,.toolbtn:hover,.btn:hover{background:#e5e0d8;color:#111;border-color:#e5e0d8}
+.navbtn.active{font-weight:bold}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;padding:38px 0 28px;align-items:stretch}
+.hero-copy{padding:22px 0}
+.eyebrow{font:10px var(--type);letter-spacing:3px;color:#aaa;margin-bottom:13px}
+.hero h1{font:italic 500 clamp(34px,5vw,56px)/.95 var(--serif);margin:0 0 15px}
+.hero p{max-width:520px;color:#b7b1aa;line-height:1.55;font-size:19px}
+.hero-image{min-height:245px;background:linear-gradient(90deg,#08080800,#08080855),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=80') center/cover;filter:grayscale(1) contrast(1.15);border:1px solid #494440;position:relative}
+.hero-image:after{content:"✝";position:absolute;right:20px;bottom:10px;font:70px var(--serif);color:#eee;opacity:.35}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;color:#aaa;font:10px var(--type);letter-spacing:3px;white-space:nowrap}
+.marquee span{display:inline-block;animation:scroll 28s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 16px}
+.section-head h2{font:italic 500 34px var(--serif);margin:0}
+.section-head small{font:10px var(--type);letter-spacing:2px;color:#999}
+.notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.paper{background:linear-gradient(135deg,#171615,#101010);border:1px solid #514b45;padding:18px;position:relative;overflow:hidden}
+.paper:after{content:"❦";position:absolute;right:10px;bottom:-26px;font:80px var(--serif);color:#aaa;opacity:.08;pointer-events:none}
+.paper h3{font:italic 24px var(--serif);margin:0 0 7px}
+.paper p{margin:0;color:#aaa;line-height:1.45}
+.quote{font:italic 21px var(--serif);color:#d9d3ca;min-height:55px}
+.searchrow{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.searchrow input,.searchrow select,.field{background:#0d0d0d;border:1px solid #514b45;color:var(--ink);padding:11px 12px;min-width:0}
+.searchrow input{flex:1;min-width:180px}
+.searchrow select{max-width:180px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 20px}
+.tag{font:10px var(--type);border:1px solid #514b45;color:#bcb5ad;padding:5px 9px;background:#101010}
+.tag:hover,.tag.selected{background:#d9d3ca;color:#111}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.char-card{background:#111;border:1px solid #514b45;position:relative;min-width:0;animation:fadeup .7s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.char-img{height:230px;background:#242424;overflow:hidden;position:relative}
+.char-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:transform .5s,filter .5s}
+.char-card:hover .char-img img{transform:scale(1.03);filter:grayscale(.7) contrast(1.12)}
+.char-img .noimg{height:100%;display:grid;place-items:center;font:58px var(--goth);color:#777;background:repeating-linear-gradient(135deg,#151515,#151515 8px,#1c1c1c 8px,#1c1c1c 9px)}
+.card-body{padding:15px}
+.card-kicker{font:9px var(--type);letter-spacing:2px;color:#999}
+.char-name{font:italic 30px/1 var(--serif);margin:7px 0 8px}
+.char-name:hover{animation:glitch .25s steps(2) 2}
+.char-desc{color:#aaa;line-height:1.4;min-height:48px;font-size:16px}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+.card-tags span{font:9px var(--type);color:#aaa;border-bottom:1px solid #514b45;padding:2px 4px}
+.card-actions{display:flex;gap:6px;flex-wrap:wrap}
+.card-actions button{flex:1;padding:8px 6px;font:9px var(--type);letter-spacing:.7px;background:transparent;border:1px solid #514b45}
+.card-actions button:hover{background:#ddd;color:#111}
+.heart.liked{color:#d9a2a2;border-color:#9c6d6d}
+.empty{padding:35px;text-align:center;border:1px dashed #514b45;color:#999;font-style:italic}
+footer{margin:55px 0 110px;border-top:1px solid var(--line);padding:20px 0;color:#777;font:10px var(--type);letter-spacing:2px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.player{position:fixed;z-index:40;bottom:12px;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 20px));background:#111e;border:1px solid #625b54;backdrop-filter:blur(12px);padding:9px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px #000}
+.trackinfo{min-width:0;flex:1}.trackname{font:italic 18px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tracksub{font:8px var(--type);letter-spacing:1px;color:#999}
+.player button{background:transparent;border:0;font-size:17px;padding:4px;color:#ddd}.player button:hover{color:white}
+.eq{display:flex;align-items:end;gap:2px;height:16px}.eq i{display:block;width:3px;background:#aaa;height:4px}.playing .eq i{animation:eq .5s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.1s}.eq i:nth-child(4){animation-delay:.3s}
+@keyframes eq{to{height:15px}}
+#playlist{position:fixed;z-index:50;right:16px;bottom:78px;width:min(340px,calc(100% - 32px));background:#111;border:1px solid #625b54;padding:17px;display:none;box-shadow:0 10px 40px #000}
+#playlist.open{display:block}
+#playlist h3{font:italic 25px var(--serif);margin:0 0 12px}
+.playlist-item{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #383431;font-size:16px}
+.modal{position:fixed;inset:0;background:#000d;z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modalbox{width:min(650px,100%);max-height:90vh;overflow:auto;background:#111;border:1px solid #756b62;padding:22px;position:relative}
+.modalbox h2{font:italic 34px var(--serif);margin:0 0 14px}
+.close{position:absolute;right:12px;top:10px;background:none;border:0;font-size:24px}
+.detail-img{width:100%;max-height:330px;object-fit:cover;filter:grayscale(1);border:1px solid #555}
+.detail-text{white-space:pre-wrap;line-height:1.55;color:#c3bdb5}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formgrid label{font:10px var(--type);letter-spacing:1px;color:#aaa;display:grid;gap:5px}
+.formgrid .wide{grid-column:1/-1}
+.field{width:100%;font-family:var(--serif);font-size:16px}
+textarea.field{min-height:100px;resize:vertical}
+.adminbar{display:none;margin:14px 0;padding:12px;border:1px dashed #8b7777;color:#cbbdbd;font:10px var(--type);letter-spacing:1px}
+.adminbar.show{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.smallnote{font-size:13px;color:#888;line-height:1.4}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero-image{min-height:180px}.cards{grid-template-columns:repeat(2,1fr)}.char-img{height:190px}.notice-grid{grid-template-columns:1fr}.stamp{display:none}}
+@media(max-width:460px){.cards{grid-template-columns:1fr 1fr;gap:9px}.char-img{height:150px}.card-body{padding:10px}.char-name{font-size:25px}.char-desc{font-size:14px;min-height:55px}.card-actions button{font-size:8px}.player{gap:5px;padding:7px}.player .optional{display:none}.brand{font-size:47px}}
+</style>
+</head>
+<body>
+<canvas id="dust"></canvas>
+<div class="shell">
+  <div class="topline"><span>AN ARCHIVE OF IMAGINARY SOULS</span><span id="clock">00:00 ─── THE NIGHT INDEX</span></div>
+  <header class="brandrow">
+    <div class="brand">NOCTURNE<small>THE ROLEPLAY CHARACTER ARCHIVE · EST. MMXXVI</small></div>
+    <div class="stamp">PRIVATE<br>COLLECTION<br>✝ 001 ✝</div>
+  </header>
+  <nav>
+    <button class="navbtn active" data-tab="hall">Sảnh Chính</button>
+    <button class="navbtn" data-tab="saved">Vòng Tay Của Tôi</button>
+    <button class="navbtn" data-tab="notes">Sổ Tay</button>
+    <button class="navbtn" id="mailBtn">Hòm Thư Đêm ✉</button>
+    <button class="navbtn" id="musicQuick">♫ Âm Nhạc</button>
+    <button class="navbtn" id="adminBtn">Admin / Quản Trị</button>
+  </nav>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">✦ WELCOME TO THE AFTER HOURS ✦</div>
+      <h1>Some souls are<br>made to be remembered.</h1>
+      <p>Một góc lưu trữ những nhân vật, câu chuyện và thế giới chưa từng ngủ yên. Hãy bước vào thật khẽ — có lẽ ai đó đang chờ được viết tiếp.</p>
+      <button class="btn" id="randomBtn">Mở một trang ngẫu nhiên ↗</button>
+    </div>
+    <div class="hero-image" aria-label="Ảnh nền phong cách gothic"></div>
+  </section>
+  <div class="marquee"><span>✝ THE NIGHT IS YOUNG · EVERY CHARACTER HAS A SECRET · KEEP YOUR STORIES CLOSE · THE NIGHT IS YOUNG · EVERY CHARACTER HAS A SECRET · KEEP YOUR STORIES CLOSE · ✝ &nbsp;</span></div>
+
+  <section class="section-head"><h2>Hòm Thư Đêm</h2><small>01 / NOTICE BOARD</small></section>
+  <div class="notice-grid">
+    <div class="paper"><h3>Thông Báo</h3><p id="noticeText">Chào mừng đến với kho lưu trữ. Những câu chuyện mới sẽ được đặt tại đây.</p></div>
+    <div class="paper"><h3>Thanh Âm Của Ngày</h3><div class="quote" id="dailyQuote">“Even the darkest night will end, and the sun will rise.”</div><button class="btn" id="quoteBtn">Đổi Lại ↻</button></div>
+  </div>
+
+  <section class="section-head" id="archive"><h2 id="listTitle">Sảnh Chính</h2><small>02 / CHARACTER INDEX</small></section>
+  <div class="searchrow">
+    <input id="search" placeholder="Tìm tên nhân vật, mô tả, thế giới..." aria-label="Tìm nhân vật">
+    <select id="sort"><option value="new">Mới cập nhật</option><option value="az">Tên A — Z</option><option value="likes">Được yêu thích</option></select>
+    <button class="btn" id="clearSearch">Xóa lọc</button>
+  </div>
+  <div class="tags" id="tagFilters"></div>
+  <div class="adminbar" id="adminbar"><span>✦ ADMIN MODE — chỉnh sửa kho lưu trữ trên thiết bị này</span><button class="btn" id="addBtn">+ Thêm nhân vật</button></div>
+  <div class="cards" id="cards"></div>
+  <section class="section-head" id="notesSection" style="display:none"><h2>Sổ Tay</h2><small>03 / PERSONAL NOTES</small></section>
+  <div id="notesPanel" class="paper" style="display:none"><h3>Những dòng ghi chú</h3><textarea class="field" id="notesArea" placeholder="Viết vài dòng cho riêng bạn..."></textarea><p class="smallnote">Ghi chú được lưu tự động trên trình duyệt hiện tại.</p></div>
+  <footer><span>NOCTURNE ARCHIVE · MADE OF INK & MEMORY</span><span>✝ RETURN TO THE BEGINNING ✝</span></footer>
+</div>
+
+<div class="player" id="player">
+  <div class="eq" id="eq"><i></i><i></i><i></i><i></i></div>
+  <div class="trackinfo"><div class="trackname" id="trackName">Midnight Nocturne</div><div class="tracksub" id="trackSub">GENERATIVE AMBIENT · ORIGINAL AUDIO</div></div>
+  <button id="prev" title="Bài trước">◂</button><button id="play" title="Phát / tạm dừng">▶</button><button id="next" title="Bài tiếp">▸</button>
+  <button class="optional" id="loop" title="Lặp lại">↻</button><button id="playlistBtn" title="Danh sách nhạc">☷</button>
+</div>
+<div id="playlist">
+  <button class="close" id="closePlaylist">×</button><h3>Playlist — Nocturne</h3>
+  <div id="playlistItems"></div>
+  <hr style="border-color:#393431">
+  <button class="btn" id="uploadMusic">+ Thêm nhạc của bạn (.mp3)</button>
+  <input type="file" id="musicFile" accept="audio/*" multiple hidden>
+  <input class="field" id="musicUrl" placeholder="Dán URL file âm thanh trực tiếp..." style="margin-top:8px">
+  <button class="btn" id="addUrl" style="margin-top:7px">Thêm URL vào playlist</button>
+  <p class="smallnote">Nhạc tự tạo bằng Web Audio API. File tải lên chỉ tồn tại trong phiên trình duyệt hiện tại; URL cần là đường dẫn trực tiếp tới file âm thanh.</p>
+</div>
+
+<div class="modal" id="modal"><div class="modalbox"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<audio id="audio" crossorigin="anonymous"></audio>
+<script>
+const $=s=>document.querySelector(s);
+const defaultQuotes=["“Even the darkest night will end, and the sun will rise.”","“I have loved the stars too fondly to be fearful of the night.”","“There is beauty in the things that never ask to be seen.”","“Somewhere between a memory and a dream, we remain.”"];
+const defaultTracks=["Midnight Nocturne","Rain on Cathedral","Fading Memories","Silent Asylum"];
+let tracks=defaultTracks.map((name,i)=>({name,type:"synth",seed:i}));
+let trackIndex=0,playing=false,loop=false,ctx=null,master=null,oscillators=[],gainNodes=[],trackTimer=null;
+let bots=JSON.parse(localStorage.getItem("nocturne_bots")||"[]");
+let favorites=JSON.parse(localStorage.getItem("nocturne_favs")||"[]");
+let activeTab="hall",activeTag="",admin=false;
+const saveBots=()=>localStorage.setItem("nocturne_bots",JSON.stringify(bots));
+const saveFavs=()=>localStorage.setItem("nocturne_favs",JSON.stringify(favorites));
+function escapeHTML(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function tagsOf(b){return (b.tags||"").split(",").map(x=>x.trim()).filter(Boolean)}
+function renderTags(){
+ let tags=[...new Set(bots.flatMap(tagsOf))];
+ $("#tagFilters").innerHTML=`<button class="tag ${!activeTag?'selected':''}" data-tag="">ALL FILES</button>`+tags.map(t=>`<button class="tag ${activeTag===t?'selected':''}" data-tag="${escapeHTML(t)}">${escapeHTML(t)}</button>`).join("");
+ $("#tagFilters").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeTag=b.dataset.tag;renderTags();renderCards()});
+}
+function renderCards(){
+ let list=bots.filter(b=>(activeTab!=="saved"||favorites.includes(b.id))&&(!activeTag||tagsOf(b).includes(activeTag))&&(`${b.name} ${b.desc} ${b.tags} ${b.world}`.toLowerCase().includes($("#search").value.toLowerCase())));
+ if($("#sort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+ if($("#sort").value==="likes")list.sort((a,b)=>(b.likes||0)-(a.likes||0));
+ if($("#sort").value==="new")list.reverse();
+ $("#cards").innerHTML=list.length?list.map((b,i)=>`<article class="char-card" style="animation-delay:${i*.06}s">
+ <div class="char-img">${b.image?`<img src="${escapeHTML(b.image)}" alt="${escapeHTML(b.name)}" onerror="this.style.display='none'">`:`<div class="noimg">✝</div>`}</div>
+ <div class="card-body"><div class="card-kicker">${escapeHTML(b.world||"UNKNOWN WORLD")} · FILE ${String(i+1).padStart(3,"0")}</div>
+ <div class="char-name">${escapeHTML(b.name)}</div><div class="char-desc">${escapeHTML(b.desc||"Một câu chuyện đang chờ được mở ra...")}</div>
+ <div class="card-tags">${tagsOf(b).slice(0,4).map(t=>`<span>#${escapeHTML(t)}</span>`).join("")}</div>
+ <div class="card-actions"><button onclick="detail('${b.id}')">Xem chi tiết</button><button onclick="copyBot('${b.id}')">Lấy link bot</button><button class="heart ${favorites.includes(b.id)?'liked':''}" onclick="favorite('${b.id}')">♥ ${b.likes||0}</button>
+ ${admin?`<button onclick="editBot('${b.id}')">Sửa</button><button onclick="deleteBot('${b.id}')">Xóa</button>`:""}</div></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1">Chưa tìm thấy nhân vật trong trang này.<br><span style="font-size:14px">Khi bật Admin, hãy thêm nhân vật đầu tiên của bạn.</span></div>`;
+}
+function detail(id){let b=bots.find(x=>x.id===id);if(!b)return;$("#modalContent").innerHTML=`<div class="eyebrow">CHARACTER DOSSIER · ${escapeHTML(b.world||"UNKNOWN WORLD")}</div><h2>${escapeHTML(b.name)}</h2>${b.image?`<img class="detail-img" src="${escapeHTML(b.image)}">`:""}<div class="detail-text">${escapeHTML(b.story||b.desc||"Chưa có thông tin.")}</div><p class="smallnote">TAGS: ${escapeHTML(b.tags||"—")}</p><button class="btn" onclick="copyBot('${b.id}')">Sao chép link bot</button>`;openModal();}
+function copyBot(id){let b=bots.find(x=>x.id===id);if(!b)return;if(!b.url){alert("Nhân vật này chưa có link bot. Admin có thể thêm link khi chỉnh sửa.");return}navigator.clipboard?.writeText(b.url).then(()=>alert("Đã sao chép link bot!")).catch(()=>prompt("Sao chép link này:",b.url));}
+function favorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];let b=bots.find(x=>x.id===id);if(b)b.likes=Math.max(0,(b.likes||0)+(favorites.includes(id)?1:-1));saveFavs();saveBots();renderCards();}
+function openModal(){$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+$("#closeModal").onclick=closeModal;$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+function editBot(id=""){let b=bots.find(x=>x.id===id)||{id:"b"+Date.now(),name:"",desc:"",world:"",tags:"",image:"",url:"",story:"",likes:0};$("#modalContent").innerHTML=`<div class="eyebrow">ADMIN / CHARACTER FILE</div><h2>${id?"Chỉnh sửa nhân vật":"Thêm nhân vật mới"}</h2><div class="formgrid">
+<label>Tên nhân vật<input class="field" id="fName" value="${escapeHTML(b.name)}"></label>
+<label>Thế giới / thể loại<input class="field" id="fWorld" value="${escapeHTML(b.world)}"></label>
+<label class="wide">Mô tả ngắn<input class="field" id="fDesc" value="${escapeHTML(b.desc)}"></label>
+<label class="wide">Tags (ngăn cách bằng dấu phẩy)<input class="field" id="fTags" value="${escapeHTML(b.tags)}"></label>
+<label class="wide">Ảnh đại diện URL<input class="field" id="fImage" value="${escapeHTML(b.image)}" placeholder="https://..."></label>
+<label class="wide">Link bot<input class="field" id="fUrl" value="${escapeHTML(b.url)}" placeholder="https://..."></label>
+<label class="wide">Backstory / thông tin chi tiết<textarea class="field" id="fStory">${escapeHTML(b.story)}</textarea></label></div>
+<p class="smallnote">Dùng URL ảnh công khai để ảnh hiển thị trên GitHub Pages. Tránh dùng link ảnh riêng tư.</p><button class="btn" id="saveBot">Lưu hồ sơ</button>`;
+openModal();$("#saveBot").onclick=()=>{let name=$("#fName").value.trim();if(!name){alert("Bạn chưa nhập tên nhân vật.");return}Object.assign(b,{name,world:$("#fWorld").value,desc:$("#fDesc").value,tags:$("#fTags").value,image:$("#fImage").value,url:$("#fUrl").value,story:$("#fStory").value});let at=bots.findIndex(x=>x.id===b.id);if(at<0)bots.push(b);else bots[at]=b;saveBots();closeModal();renderTags();renderCards();};}
+function deleteBot(id){if(confirm("Xóa hồ sơ nhân vật này?")){bots=bots.filter(x=>x.id!==id);favorites=favorites.filter(x=>x!==id);saveBots();saveFavs();renderTags();renderCards()}}
+$("#adminBtn").onclick=()=>{if(admin){admin=false;$("#adminbar").classList.remove("show");$("#adminBtn").textContent="Admin / Quản Trị";renderCards();return}let pin=prompt("Nhập mã Admin:");if(pin=== "blacklace"){admin=true;$("#adminbar").classList.add("show");$("#adminBtn").textContent="Thoát Admin";renderCards()}else if(pin!==null)alert("Mã không đúng.");};
+$("#addBtn").onclick=()=>editBot();window.editBot=editBot;window.deleteBot=deleteBot;window.detail=detail;window.copyBot=copyBot;window.favorite=favorite;
+$("#search").oninput=renderCards;$("#sort").onchange=renderCards;$("#clearSearch").onclick=()=>{$("#search").value="";activeTag="";renderTags();renderCards()};
+document.querySelectorAll(".navbtn[data-tab]").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".navbtn[data-tab]").forEach(x=>x.classList.toggle("active",x===btn));activeTab=btn.dataset.tab;$("#listTitle").textContent=activeTab==="saved"?"Vòng Tay Của Tôi":activeTab==="notes"?"Sổ Tay":"Sảnh Chính";$("#notesSection").style.display=activeTab==="notes"?"flex":"none";$("#notesPanel").style.display=activeTab==="notes"?"block":"none";$("#archive").style.display=activeTab==="notes"?"none":"flex";$(".searchrow").style.display=activeTab==="notes"?"none":"flex";$("#tagFilters").style.display=activeTab==="notes"?"none":"flex";renderCards();});
+$("#mailBtn").onclick=()=>{alert("Hòm Thư Đêm\\n\\nĐây là bảng thông báo của thư viện. Admin có thể sửa nội dung thông báo trực tiếp trong index.html, tại phần id=noticeText.")};
+$("#quoteBtn").onclick=()=>{let q=defaultQuotes[Math.floor(Math.random()*defaultQuotes.length)];let el=$("#dailyQuote");el.textContent="";let i=0;let timer=setInterval(()=>{el.textContent+=q[i++]||"";if(i>q.length)clearInterval(timer)},32)};
+$("#notesArea").value=localStorage.getItem("nocturne_notes")||"";$("#notesArea").oninput=()=>localStorage.setItem("nocturne_notes",$("#notesArea").value);
+$("#randomBtn").onclick=()=>{if(!bots.length){alert("Thư viện chưa có nhân vật.");return}detail(bots[Math.floor(Math.random()*bots.length)].id)};
+$("#clock").textContent=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" ─── THE NIGHT INDEX";
+function renderPlaylist(){$("#playlistItems").innerHTML=tracks.map((t,i)=>`<div class="playlist-item"><span>${escapeHTML(t.name)}</span><button onclick="selectTrack(${i})">${i===trackIndex&&playing?"Ⅱ":"▶"}</button></div>`).join("")}
+function stopSynth(){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];gainNodes=[];if(trackTimer)clearInterval(trackTimer)}
+function ensureAudio(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.16;master.connect(ctx.destination)}if(ctx.state==="suspended")ctx.resume()}
+function playSynth(seed){ensureAudio();stopSynth();let base=[110,146.83,98,82.41][seed%4],notes=[[0,3,7,10],[0,5,7,12],[0,3,5,8],[0,2,5,9]][seed%4];for(let j=0;j<4;j++){let o=ctx.createOscillator(),g=ctx.createGain();o.type=j===0?"triangle":"sine";o.frequency.value=base*Math.pow(2,notes[j]/12);g.gain.value=j===0?.18:.045;o.connect(g);g.connect(master);o.start();oscillators.push(o);gainNodes.push(g)}let lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.12;lfo.connect(lg);lg.gain.value=7;lg.connect(oscillators[0].frequency);lfo.start();oscillators.push(lfo);playing=true;updatePlayer();renderPlaylist()}
+function updatePlayer(){$("#play").textContent=playing?"Ⅱ":"▶";$("#eq").classList.toggle("playing",playing);$("#trackName").textContent=tracks[trackIndex]?.name||"No track";$("#trackSub").textContent=tracks[trackIndex]?.type==="url"?"EXTERNAL AUDIO":"GENERATIVE AMBIENT · ORIGINAL AUDIO";$("#loop").style.color=loop?"#e0baba":"#ddd"}
+function selectTrack(i){trackIndex=(i+tracks.length)%tracks.length;let t=tracks[trackIndex];if(t.type==="synth"){if($("#audio").src)$("#audio").pause();playSynth(t.seed)}else{stopSynth();$("#audio").src=t.url;$("#audio").play().then(()=>{playing=true;updatePlayer()}).catch(()=>alert("Không thể phát URL này. Hãy dùng link file âm thanh trực tiếp."));}updatePlayer();renderPlaylist()}
+function togglePlay(){if(playing){if(tracks[trackIndex].type==="synth")stopSynth();else $("#audio").pause();playing=false;updatePlayer()}else{if(tracks[trackIndex].type==="synth")playSynth(tracks[trackIndex].seed);else $("#audio").play().then(()=>{playing=true;updatePlayer()}).catch(()=>{});}}
+$("#play").onclick=togglePlay;$("#prev").onclick=()=>selectTrack(trackIndex-1);$("#next").onclick=()=>selectTrack(trackIndex+1);$("#loop").onclick=()=>{loop=!loop;$("#audio").loop=loop;updatePlayer()};$("#playlistBtn").onclick=()=>{$("#playlist").classList.toggle("open");renderPlaylist()};$("#closePlaylist").onclick=()=>$("#playlist").classList.remove("open");$("#musicQuick").onclick=()=>{$("#playlist").classList.toggle("open");renderPlaylist()};
+$("#audio").onended=()=>{if(!loop)selectTrack(trackIndex+1)};$("#audio").onplay=()=>{playing=true;updatePlayer()};$("#audio").onpause=()=>{playing=false;updatePlayer()};
+$("#uploadMusic").onclick=()=>$("#musicFile").click();$("#musicFile").onchange=e=>{[...e.target.files].forEach(f=>tracks.push({name:f.name.replace(/\.[^.]+$/,""),type:"url",url:URL.createObjectURL(f)}));renderPlaylist();selectTrack(tracks.length-1);e.target.value=""};
+$("#addUrl").onclick=()=>{let url=$("#musicUrl").value.trim();if(!url)return;tracks.push({name:url.split("/").pop().split("?")[0]||"Custom track",type:"url",url});$("#musicUrl").value="";renderPlaylist();selectTrack(tracks.length-1)};
+renderTags();renderCards();renderPlaylist();updatePlayer();
+const canvas=$("#dust"),c=canvas.getContext("2d");let particles=[];function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";c.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);particles=Array.from({length:55},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,v:Math.random()*.22+.05,a:Math.random()*.45+.08}))}function dust(){c.clearRect(0,0,innerWidth,innerHeight);particles.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.y*.008)*.12;if(p.y<0){p.y=innerHeight;p.x=Math.random()*innerWidth}c.fillStyle=`rgba(225,220,214,${p.a})`;c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.fill()});requestAnimationFrame(dust)}addEventListener("resize",resize);resize();dust();
+</script>
+</body></html>
